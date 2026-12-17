@@ -1,0 +1,818 @@
+/* ==========================================================================
+   Sabores Rotisería — Hero, pasos, filtros, grilla de menú y ubicación
+   ========================================================================== */
+
+/* ==========================================================================
+   PORTADA (HERO)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 2.75rem;
+  padding-bottom: 3.5rem;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(228, 165, 174, 0.28), transparent 46%),
+    radial-gradient(circle at 92% 12%, rgba(197, 155, 39, 0.14), transparent 42%),
+    var(--bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-soft);
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  color: var(--gold-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.15rem;
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.55rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 1.1rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  color: var(--text-muted);
+  max-width: 50ch;
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.hero-subtitle strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rose-border);
+}
+
+.hero-highlight-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hero-highlight-icon {
+  color: var(--gold-text);
+  flex-shrink: 0;
+}
+
+/* Marco fotográfico del Hero */
+.hero-visual {
+  position: relative;
+}
+
+.hero-photo-frame {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--surface-warm);
+  border: 2px solid rgba(228, 165, 174, 0.7);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-portada {
+  transform: scaleX(-1);
+}
+
+.hero-float-card {
+  width: 100%;
+  margin-top: 14px;
+  background-color: var(--surface);
+  border: 1px solid rgba(197, 155, 39, 0.65);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-float-badge {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.hero-float-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.hero-float-text strong {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.hero-float-text span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   FRANJA "CÓMO PEDIR" (3 PASOS CLAROS)
+   ========================================================================== */
+
+.steps-strip {
+  padding-block: 1.75rem;
+  background-color: var(--surface-warm);
+  border-top: 1px solid var(--rose-border);
+  border-bottom: 1px solid var(--rose-border);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(228, 165, 174, 0.45);
+  border-radius: var(--radius-md);
+}
+
+.step-number {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--rose-soft);
+  border: 1.5px solid var(--rose);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+}
+
+.step-card h3 {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.step-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   SECCIÓN MENÚ NAVIDEÑO Y FILTROS
+   ========================================================================== */
+
+.menu-section {
+  padding-block: 4rem 4.5rem;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 2.25rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: 0.55rem;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Barra de filtros por categoría */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--rose-border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.filter-btn:hover {
+  background-color: var(--rose-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.filter-btn.is-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+  box-shadow: 0 6px 16px rgba(122, 30, 44, 0.22);
+}
+
+.filter-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.12rem 0.46rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--rose-soft);
+  color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-btn.is-active .filter-count {
+  background-color: rgba(250, 246, 240, 0.2);
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   GRILLA Y TARJETAS DE PLATOS
+   ========================================================================== */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid rgba(228, 165, 174, 0.52);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+  animation: cardFadeIn 320ms ease both;
+}
+
+.dish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--rose);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Imagen del plato (aspect-ratio 4/3 + object-fit: cover) */
+.dish-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface-warm);
+}
+
+.dish-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dish-card:hover .dish-media img {
+  transform: scale(1.04);
+}
+
+/* Etiqueta festiva dorada sobre platos destacados */
+.dish-featured-tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(35, 31, 32, 0.22);
+}
+
+/* Cuerpo de la tarjeta */
+.dish-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.3rem 1.3rem;
+}
+
+.dish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Badge con la unidad de venta */
+.dish-unit-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--rose-soft);
+  border: 1px solid var(--rose-border);
+  color: var(--primary-dark);
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.dish-category-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.dish-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.dish-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 1.2rem;
+}
+
+/* Pie de tarjeta: precio + botón Agregar / Stepper */
+.dish-footer {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dish-price-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.dish-price {
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dish-price--consultar {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold-text);
+  background-color: var(--gold-soft);
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  border-radius: var(--radius-pill);
+  padding: 0.24rem 0.7rem;
+  margin-bottom: 2px;
+}
+
+.dish-price-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 42px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--primary);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn-add:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 14px rgba(122, 30, 44, 0.24);
+  transform: translateY(-1px);
+}
+
+/* Control inline cuando el plato ya está en el pedido */
+.card-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.2rem;
+  min-height: 42px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--rose-soft);
+  border: 1.5px solid var(--primary);
+}
+
+.card-qty-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transition);
+}
+
+.card-qty-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.card-qty-num {
+  min-width: 52px;
+  padding-inline: 0.35rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary-dark);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SECCIÓN UBICACIÓN Y HORARIOS DE RETIRO
+   ========================================================================== */
+
+.location-section {
+  padding-block: 4.25rem;
+  background-color: var(--surface-warm);
+  border-top: 1px solid var(--rose-border);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.info-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card--accent {
+  border-top: 4px solid var(--gold);
+}
+
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.info-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-color: var(--rose-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.info-card h3 {
+  font-size: 1.28rem;
+}
+
+.schedule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.schedule-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.schedule-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.schedule-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-text);
+}
+
+.schedule-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.schedule-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.address-text {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.address-detail {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+  line-height: 1.55;
+}
+
+.info-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* Marco del mapa */
+.map-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.map-embed {
+  width: 100%;
+  flex: 1;
+  min-height: 310px;
+  border: 0;
+}
+
+.map-caption {
+  padding: 0.9rem 1.25rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.map-caption a {
+  color: var(--primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-caption a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE MENÚ (TABLET Y CELULAR)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero-visual {
+    max-width: 640px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 1.65rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.55rem);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-float-card {
+    margin-top: 12px;
+    padding: 0.75rem 0.95rem;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .menu-section {
+    padding-block: 3rem 3.5rem;
+  }
+
+  /* Carril horizontal cómodo para el pulgar en celular */
+  .filter-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.45rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .dish-body {
+    padding: 1.1rem 1.15rem 1.2rem;
+  }
+
+  .location-section {
+    padding-block: 3rem;
+  }
+
+  .info-card {
+    padding: 1.25rem;
+  }
+
+  .map-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}
